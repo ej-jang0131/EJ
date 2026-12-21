@@ -60,9 +60,9 @@ h2{font-size:clamp(21px,5vw,25px);font-weight:750}
 <section class="screen on" id="s-start">
   <div class="kicker"><i></i>2026학년도 교육활동 평가</div>
   <h1>2026 교육활동 평가 및 2027 교육계획 수립을 위한 설문조사</h1>
-  <p class="lead">올해 우리 학교 교육활동을 돌아보고 내년 교육계획을 세우기 위한 설문이에요. 5개 지표에 한 문항씩, 3분이면 끝나요.</p>
-  <p class="ask">응답자 구분을 선택해 주세요.</p>
-  <div class="who" id="who"></div>
+  <p class="lead"><b>설문이 마감되었습니다.</b><br>2026. 12. 7.(월) ~ 12. 18.(금) 동안 학생·학부모·교사 472명이 참여해 주셨습니다.<br>소중한 의견은 2027학년도 교육계획 수립에 반영하겠습니다. 감사합니다.</p>
+  <p class="hint">인천가현중학교 교육연구부</p>
+  <div class="who" id="who" hidden></div>
 </section>
 
 <style>
@@ -282,7 +282,9 @@ function fail(){
   sending=false;const b=$('submit');b.disabled=false;b.textContent='다시 제출하기';
   $('err').textContent='응답을 보내지 못했어요. 인터넷 연결을 확인한 뒤 다시 제출해 주세요.';
 }
+const CLOSED=true;
 async function send(data,tries){
+  if(CLOSED){$('err').textContent='설문이 마감되었습니다.';return;}
   try{
     const r=await fetch(EXEC,{method:'POST',body:JSON.stringify(data),redirect:'follow'});
     const j=await r.json();
